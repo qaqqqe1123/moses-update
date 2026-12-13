@@ -1,8 +1,8 @@
 {
   "version": "1.1.3",
   "notes": "工具箱 1.1.3；内存工具箱 1.1.1：可选安装目录；安装/启动迁走明文 tools；启动器+核心；密码门。",
-  "download_url": "http://4275.com/l1lw4i",
-  "download_url_cn": "http://4275.com/l1lw4i",
+  "download_url": "http://4275.com/1lw4i",
+  "download_url_cn": "http://4275.com/1lw4i",
   "products": [
     {
       "id": "toolbox",
@@ -10,8 +10,8 @@
       "badge": "综合工具",
       "desc": "CPU / 信息检测 / 压测 / AMD 调校（含 PBO、PBO2 SMU）等常用工具集合",
       "version": "1.1.3",
-      "download_url": "http://4275.com/l1lw4i",
-      "download_url_cn": "http://4275.com/l1lw4i"
+      "download_url": "http://4275.com/1lw4i",
+      "download_url_cn": "http://4275.com/1lw4i"
     },
     {
       "id": "mem",
@@ -28,8 +28,8 @@
       "badge": "稳定性验证",
       "desc": "CPU-Z / AIDA64 / HWiNFO / SMU / R15 / TM5 等全量内置",
       "version": "1.0.0",
-      "download_url": "http://4275.com/l1lw4i",
-      "download_url_cn": "http://4275.com/l1lw4i",
+      "download_url": "http://4275.com/1lw4i",
+      "download_url_cn": "http://4275.com/1lw4i",
       "page_url": "https://moses-update.pages.dev/"
     }
   ]
