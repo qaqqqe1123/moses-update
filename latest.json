@@ -21,16 +21,6 @@
       "version": "1.1.1",
       "download_url": "http://4275.com/i3tb3b",
       "download_url_cn": "http://4275.com/i3tb3b"
-    },
-    {
-      "id": "oc_toolbox",
-      "name": "超频工具箱",
-      "badge": "稳定性验证",
-      "desc": "CPU-Z / AIDA64 / HWiNFO / SMU / R15 / TM5 等全量内置",
-      "version": "1.0.0",
-      "download_url": "http://4275.com/1lw4i",
-      "download_url_cn": "http://4275.com/1lw4i",
-      "page_url": "https://moses-update.pages.dev/"
     }
   ]
 }
