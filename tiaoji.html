@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MOSES × CKT — 调机下载</title>
+  <meta name="description" content="MOSES × CKT 调机方案：付费专业调机包与免费工具下载。" />
+  <style>
+    :root {
+      --ink: #10140f;
+      --ink-2: #1a2218;
+      --paper: #f3efe4;
+      --muted: #8b927e;
+      --line: rgba(243, 239, 228, 0.14);
+      --free: #9fd27a;
+      --free-deep: #6ea64a;
+      --paid: #d4a45a;
+      --paid-deep: #b07d2e;
+      --glow-free: rgba(159, 210, 122, 0.22);
+      --glow-paid: rgba(212, 164, 90, 0.2);
+      --max: 1080px;
+      --display: "Songti SC", "STSong", "Noto Serif CJK SC", "Iowan Old Style", Georgia, serif;
+      --body: "PingFang SC", "HarmonyOS Sans", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--paper);
+      font-family: var(--body);
+      background: var(--ink);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(1100px 520px at 12% -8%, rgba(159, 210, 122, 0.16), transparent 58%),
+        radial-gradient(900px 480px at 92% 8%, rgba(212, 164, 90, 0.14), transparent 55%),
+        linear-gradient(165deg, #0d120c 0%, #141b13 42%, #0f130e 100%);
+    }
+    .atmosphere::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.35;
+      background-image:
+        linear-gradient(rgba(243,239,228,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243,239,228,0.05) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(circle at 50% 30%, #000 20%, transparent 72%);
+    }
+    .atmosphere::after {
+      content: "";
+      position: absolute;
+      width: 48vmax;
+      height: 48vmax;
+      right: -12vmax;
+      top: 8vmax;
+      border: 1px solid rgba(243,239,228,0.08);
+      border-radius: 40% 60% 55% 45%;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      from { transform: rotate(0deg) translate(0, 0); }
+      to { transform: rotate(12deg) translate(-2%, 3%); }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-line {
+      0%, 100% { transform: scaleX(0.55); opacity: 0.45; }
+      50% { transform: scaleX(1); opacity: 1; }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 4rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.35rem 0 1.5rem;
+      animation: rise 0.7s ease both;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .brand strong {
+      font-family: var(--display);
+      font-size: clamp(1.55rem, 2.4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .brand span {
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .nav-link {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--paper); }
+
+    .hero {
+      min-height: calc(100vh - 6.5rem);
+      display: grid;
+      align-content: center;
+      gap: 1.35rem;
+      padding: 2rem 0 3rem;
+      position: relative;
+    }
+    .hero-kicker {
+      color: var(--free);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: rise 0.75s 0.05s ease both;
+    }
+    .hero h1 {
+      margin: 0;
+      max-width: 12ch;
+      font-family: var(--display);
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      animation: rise 0.8s 0.1s ease both;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--paid);
+      font-weight: 500;
+    }
+    .hero-lead {
+      margin: 0;
+      max-width: 34rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      line-height: 1.7;
+      animation: rise 0.85s 0.18s ease both;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.4rem;
+      animation: rise 0.9s 0.26s ease both;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 3rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.55rem;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-paid {
+      background: linear-gradient(135deg, var(--paid), var(--paid-deep));
+      color: #1a1408;
+    }
+    .btn-free {
+      background: transparent;
+      border-color: rgba(159, 210, 122, 0.45);
+      color: var(--free);
+    }
+    .btn-free:hover {
+      background: rgba(159, 210, 122, 0.1);
+      border-color: var(--free);
+    }
+
+    .hero-visual {
+      position: absolute;
+      right: -4%;
+      top: 18%;
+      width: min(42vw, 420px);
+      aspect-ratio: 1;
+      border-radius: 1.25rem;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(145deg, rgba(159,210,122,0.12), transparent 40%),
+        linear-gradient(320deg, rgba(212,164,90,0.14), transparent 45%),
+        rgba(255,255,255,0.02);
+      overflow: hidden;
+      animation: rise 1s 0.2s ease both;
+    }
+    .hero-visual .chip {
+      position: absolute;
+      inset: 14%;
+      border: 1px solid rgba(243,239,228,0.16);
+      border-radius: 0.7rem;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(243,239,228,0.05) 0 1px,
+          transparent 1px 18px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(243,239,228,0.05) 0 1px,
+          transparent 1px 18px
+        );
+    }
+    .hero-visual .core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 28%;
+      height: 28%;
+      transform: translate(-50%, -50%);
+      border-radius: 0.35rem;
+      background: linear-gradient(160deg, var(--free), var(--paid));
+      box-shadow: 0 0 40px var(--glow-free);
+    }
+    .hero-visual .scan {
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      top: 20%;
+      background: linear-gradient(90deg, transparent, var(--free), transparent);
+      animation: pulse-line 3.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .section {
+      padding: 1rem 0 0.5rem;
+    }
+    .section-head {
+      margin-bottom: 1.25rem;
+      animation: rise 0.7s ease both;
+    }
+    .section-head h2 {
+      margin: 0 0 0.4rem;
+      font-family: var(--display);
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 700;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 36rem;
+      line-height: 1.65;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .plan {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.4rem 1.35rem 1.3rem;
+      border-radius: 1rem;
+      border: 1px solid var(--line);
+      background: rgba(26, 34, 24, 0.72);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, background 0.25s;
+      animation: rise 0.8s ease both;
+    }
+    .plan:nth-child(2) { animation-delay: 0.08s; }
+    .plan:hover {
+      transform: translateY(-4px);
+    }
+    .plan-paid {
+      border-color: rgba(212, 164, 90, 0.35);
+      background:
+        radial-gradient(500px 220px at 100% 0%, var(--glow-paid), transparent 60%),
+        rgba(26, 34, 24, 0.78);
+    }
+    .plan-paid:hover { border-color: rgba(212, 164, 90, 0.7); }
+    .plan-free {
+      border-color: rgba(159, 210, 122, 0.28);
+      background:
+        radial-gradient(500px 220px at 0% 0%, var(--glow-free), transparent 60%),
+        rgba(26, 34, 24, 0.78);
+    }
+    .plan-free:hover { border-color: rgba(159, 210, 122, 0.65); }
+
+    .plan-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .plan-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .plan-paid .plan-label { color: var(--paid); }
+    .plan-free .plan-label { color: var(--free); }
+    .plan h3 {
+      margin: 0.35rem 0 0;
+      font-family: var(--display);
+      font-size: clamp(1.55rem, 2.4vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .price {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .price b {
+      display: block;
+      font-family: var(--display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .price span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+    .plan-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .plan ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      flex: 1;
+    }
+    .plan li {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+      color: #d9ddd0;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .plan li::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      margin-top: 0.4rem;
+      border-radius: 0.1rem;
+      flex: 0 0 auto;
+    }
+    .plan-paid li::before { background: var(--paid); }
+    .plan-free li::before { background: var(--free); }
+
+    .plan .cta {
+      margin-top: 0.35rem;
+      width: 100%;
+    }
+    .plan-paid .cta {
+      background: linear-gradient(135deg, var(--paid), var(--paid-deep));
+      color: #1a1408;
+    }
+    .plan-free .cta {
+      background: linear-gradient(135deg, var(--free), var(--free-deep));
+      color: #13200f;
+    }
+
+    .footnote {
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+    .footnote a { color: var(--free); border-bottom: 1px solid rgba(159,210,122,0.35); }
+
+    @media (max-width: 860px) {
+      .hero-visual {
+        position: relative;
+        right: auto;
+        top: auto;
+        width: min(100%, 320px);
+        margin-top: 0.5rem;
+        animation-delay: 0.3s;
+      }
+      .hero {
+        min-height: auto;
+        padding-top: 1.2rem;
+      }
+      .plans { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="page">
+    <header class="nav">
+      <div class="brand">
+        <strong>MOSES × CKT</strong>
+        <span>Overclock Studio</span>
+      </div>
+      <a class="nav-link" href="#download">下载方案</a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-kicker">调机下载</div>
+      <h1>选对方案<br />把机器<em>拉满</em></h1>
+      <p class="hero-lead">专业付费调机包与免费调机工具，同一工作室出品。按需求选择，打开即可下载。</p>
+      <div class="hero-actions">
+        <a class="btn btn-paid" href="#paid">付费调机下载</a>
+        <a class="btn btn-free" href="#free">免费调机下载</a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="chip"></div>
+        <div class="scan"></div>
+        <div class="core"></div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="section-head">
+        <h2>两种下载方式</h2>
+        <p>付费版面向完整调机流程与深度参数；免费版提供常用检测与调校工具入口。</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan plan-paid" id="paid">
+          <div class="plan-top">
+            <div>
+              <div class="plan-label">Paid</div>
+              <h3>付费下载调机</h3>
+            </div>
+            <div class="price">
+              <b>专业版</b>
+              <span>完整调机方案</span>
+            </div>
+          </div>
+          <p class="plan-desc">面向追求极限与稳定性的用户，包含更完整的调机流程、参数思路与专属下载包。</p>
+          <ul>
+            <li>完整调机流程与参数参考</li>
+            <li>稳定性验证建议与注意事项</li>
+            <li>专属付费资源直链下载</li>
+          </ul>
+          <a class="btn cta" id="paidBtn" href="#" target="_blank" rel="noopener">立即下载付费调机</a>
+        </article>
+
+        <article class="plan plan-free" id="free">
+          <div class="plan-top">
+            <div>
+              <div class="plan-label">Free</div>
+              <h3>免费下载调机</h3>
+            </div>
+            <div class="price">
+              <b>工具箱</b>
+              <span>常用免费入口</span>
+            </div>
+          </div>
+          <p class="plan-desc">免费开放的调机工具集合，适合先上手检测、压测与基础调校。</p>
+          <ul>
+            <li>CPU / 信息检测 / 压测工具</li>
+            <li>AMD 调校相关常用组件</li>
+            <li>4275 国内直链，打开即下</li>
+          </ul>
+          <a class="btn cta" id="freeBtn" href="http://4275.com/le3kxj" target="_blank" rel="noopener">立即下载免费调机</a>
+        </article>
+      </div>
+
+      <p class="footnote">
+        由 MOSES × CKT 超频工作室提供。若直链失效，请刷新本页或联系工作室获取最新地址。
+        备用站点：<a href="https://moses-update.pages.dev/">moses-update.pages.dev</a>
+      </p>
+    </section>
+  </div>
+
+  <script>
+  (function () {
+    // 改这里即可更新下载地址
+    var PAID_URL = "http://4275.com/le3kxj"; // 若你有单独付费链，替换这里
+    var FREE_URL = "http://4275.com/le3kxj";
+
+    function apply() {
+      var paid = document.getElementById("paidBtn");
+      var free = document.getElementById("freeBtn");
+      if (paid) paid.href = PAID_URL;
+      if (free) free.href = FREE_URL;
+    }
+
+    async function refreshFromFeed() {
+      try {
+        var j = await fetch("/latest.json", { cache: "no-store" }).then(function (r) { return r.json(); });
+        if (!j) return;
+        // 免费默认跟工具箱国内链；付费若 feed 里有 paid 字段则使用
+        var toolbox = (j.products || []).find(function (p) { return p.id === "toolbox"; }) || {};
+        FREE_URL = j.download_url_cn || j.download_url || toolbox.download_url_cn || toolbox.download_url || FREE_URL;
+        PAID_URL = j.paid_download_url || j.paid_url || PAID_URL;
+        apply();
+      } catch (e) {}
+    }
+
+    apply();
+    refreshFromFeed();
+  })();
+  </script>
+</body>
+</html>
