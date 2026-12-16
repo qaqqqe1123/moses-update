@@ -494,7 +494,6 @@
 
       <p class="footnote">
         由 MOSES × CKT 超频工作室提供。若直链失效，请刷新本页或联系工作室获取最新地址。
-        备用站点：<a href="https://moses-update.pages.dev/">moses-update.pages.dev</a>
       </p>
     </section>
   </div>
@@ -516,9 +515,8 @@
       try {
         var j = await fetch("/latest.json", { cache: "no-store" }).then(function (r) { return r.json(); });
         if (!j) return;
-        // 免费默认跟工具箱国内链；付费若 feed 里有 paid 字段则使用
-        var toolbox = (j.products || []).find(function (p) { return p.id === "toolbox"; }) || {};
-        FREE_URL = j.download_url_cn || j.download_url || toolbox.download_url_cn || toolbox.download_url || FREE_URL;
+        // 免费链用 free_download_url（与主站工具箱链分离）；付费用 paid 字段
+        FREE_URL = j.free_download_url || FREE_URL;
         PAID_URL = j.paid_download_url || j.paid_url || PAID_URL;
         apply();
       } catch (e) {}
@@ -529,4 +527,4 @@
   })();
   </script>
 </body>
-<!-- deploy-bust 2026-12-17T00:34:00.341159 --></html>
+<!-- deploy-bust 2026-12-16T17:43:43.553Z</html>
